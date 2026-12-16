@@ -29,7 +29,7 @@ if (!fileExtensionRegex.test(fileName)) {
 	fileName += ".md";
 }
 
-const targetDir = "./src/content/posts/";
+const targetDir = "./src/content/blog/";
 const fullPath = path.join(targetDir, fileName);
 
 // Generate slug from filename: strip extension, strip trailing /index

@@ -60,7 +60,14 @@ type ContentCollection<T> = CollectionConfig<
 >;
 
 const postsCollection: ContentCollection<PostData> = defineCollection({
-	loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/posts" }),
+	// 正常构建只发布个人文章，代码组测试单独使用 upstream 的示例文章。
+	loader: glob({
+		pattern: "**/*.{md,mdx}",
+		base:
+			process.env.FIREFLY_TEST_POSTS === "1"
+				? "./src/content/posts"
+				: "./src/content/blog",
+	}),
 	schema: z.object({
 		title: z.string(),
 		published: z.date(),

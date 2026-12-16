@@ -10,7 +10,7 @@ import { slug } from "github-slugger";
 import matter from "gray-matter";
 import { getApiUrlList, processCoverImageSync } from "../utils/image-utils";
 
-const POSTS_DIR = fileURLToPath(new URL("../content/posts/", import.meta.url));
+const POSTS_DIR = fileURLToPath(new URL("../content/blog/", import.meta.url));
 const MARKDOWN_EXTENSION = /\.(?:md|mdx|markdown)$/i;
 const WIKI_LINK = /!?\[\[([^[\]\n]+)\]\]/g;
 const STANDALONE_WIKI_LINK = /^\[\[([^[\]\n]+)\]\]$/;

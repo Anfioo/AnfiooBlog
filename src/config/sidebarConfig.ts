@@ -54,6 +54,7 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 			// 是否在文章详情页显示
 			showOnPostPage: true,
 		},
+		{ type: "todo", enable: true, position: "top", showOnPostPage: true },
 		{
 			// 组件类型：音乐播放器
 			type: "music",
@@ -142,6 +143,13 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 				},
 			},
 		},
+		{
+			type: "browsingData",
+			enable: true,
+			position: "top",
+			showOnPostPage: true,
+		},
+		{ type: "timecard", enable: true, position: "top", showOnPostPage: true },
 		{
 			// 组件类型：日历组件
 			type: "calendar",
@@ -276,6 +284,9 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 				collapseThreshold: 10,
 			},
 		},
+		{ type: "todo", enable: true, showOnPostPage: true },
+		{ type: "browsingData", enable: true, showOnPostPage: true },
+		{ type: "timecard", enable: true, showOnPostPage: true },
 		{
 			// 组件类型：最新动态组件
 			type: "dynamic",

@@ -1,0 +1,104 @@
+---
+import WidgetLayout from "@/components/common/WidgetLayout.astro";
+import type { WidgetComponentConfig } from "@/types/config";
+
+interface Props {
+	class?: string;
+	style?: string;
+	widgetId: string;
+	widgetConfig: WidgetComponentConfig;
+}
+const { class: className, style, widgetId, widgetConfig } = Astro.props;
+const periods = ["今日", "本周", "本月", "今年", "人生"];
+---
+
+<WidgetLayout id={widgetId} name="时光流逝" showTitle={widgetConfig.showTitle} class={className} style={style}>
+	<blog-clock class="block p-1 text-neutral-700 dark:text-neutral-200 tabular-nums">
+		<time class="block text-center text-xs font-semibold mb-4">加载中…</time>
+		<dl class="grid grid-cols-6 gap-3">
+			{periods.map((label, i) => (
+				<div class:list={["relative aspect-square grid place-content-center text-center", i < 3 ? "col-span-2" : "col-span-3"]}>
+					<svg viewBox="0 0 100 100" class="absolute inset-0 -rotate-90" aria-hidden="true" fill="none" stroke-width="8">
+						<circle cx="50" cy="50" r="45" stroke="currentColor" opacity="0.1" />
+						<circle class="elapsed" cx="50" cy="50" r="45" pathLength="100" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100" />
+					</svg>
+					<dt class="order-2 text-xs text-neutral-600 dark:text-neutral-300">{label}</dt>
+					<dd class:list={["font-bold", i < 3 ? "text-sm" : "text-xl"]}>
+						<span>—</span>
+						<span class="percentage text-xs"></span>
+					</dd>
+				</div>
+			))}
+		</dl>
+	</blog-clock>
+</WidgetLayout>
+
+<style>
+	.elapsed { stroke: oklch(0.56 0.115 var(--hue)); }
+	:global(.dark) .elapsed { stroke: oklch(0.65 0.13 var(--hue)); }
+	.percentage { position: absolute; inset: 0; display: grid; place-content: center; opacity: 0; }
+	dl > div:hover :is(dt, dd > span:first-child) { opacity: 0; }
+	dl > div:hover .percentage { opacity: 1; }
+	@media (forced-colors: active) { .elapsed { stroke: CanvasText; } }
+</style>
+
+<script>
+	const birthday = new Date(2003, 11, 22);
+	const lifespan = new Date(birthday.getFullYear() + 100, birthday.getMonth(), birthday.getDate());
+	const weekdays = "日一二三四五六";
+	const pad = (n: number) => String(n).padStart(2, "0");
+
+	class BlogClock extends HTMLElement {
+		private timer?: number;
+		private observer = new IntersectionObserver(([entry]) => {
+			this.stop();
+			if (!entry.isIntersecting || !this.isConnected) return;
+			this.update();
+			this.timer = window.setInterval(() => this.update(), 1000);
+		});
+
+		connectedCallback() {
+			this.observer.observe(this);
+		}
+
+		disconnectedCallback() {
+			this.observer.disconnect();
+			this.stop();
+		}
+
+		private stop() {
+			window.clearInterval(this.timer);
+		}
+
+		private update() {
+			const now = new Date();
+			const year = now.getFullYear();
+			const month = now.getMonth();
+			const day = now.getDate();
+			const weekday = `星期${weekdays[now.getDay()]}`;
+			const monday = day - ((now.getDay() + 6) % 7);
+			const anniversary = new Date(year, birthday.getMonth(), birthday.getDate());
+			const age = year - birthday.getFullYear() - Number(now < anniversary);
+			const clock = this.querySelector("time")!;
+			clock.dateTime = now.toISOString();
+			clock.textContent = `${year}年${pad(month + 1)}月${pad(day)}日 ${weekday} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+			const intervals: [string, Date, Date][] = [
+				[`${now.getHours()}时`, new Date(year, month, day), new Date(year, month, day + 1)],
+				[weekday, new Date(year, month, monday), new Date(year, month, monday + 7)],
+				[`第${day}天`, new Date(year, month, 1), new Date(year, month + 1, 1)],
+				[`${month + 1}月`, new Date(year, 0, 1), new Date(year + 1, 0, 1)],
+				[`${age}岁`, birthday, lifespan],
+			];
+			this.querySelectorAll("dl > div").forEach((ring, i) => {
+				const [label, start, end] = intervals[i];
+				const elapsed = (now.getTime() - start.getTime()) / (end.getTime() - start.getTime());
+				const percent = Math.max(0, Math.min(100, elapsed * 100));
+				ring.querySelector(".elapsed")!.setAttribute("stroke-dashoffset", String(100 - percent));
+				ring.querySelector("dd span")!.textContent = label;
+				ring.querySelector(".percentage")!.textContent = `${percent.toFixed(1)}%`;
+			});
+		}
+	}
+	if (!customElements.get("blog-clock")) customElements.define("blog-clock", BlogClock);
+</script>

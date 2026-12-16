@@ -64,6 +64,9 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Run Astro Build
+        # The Chromium suite needs the upstream /posts/code-examples/ fixture.
+        env:
+          FIREFLY_TEST_POSTS: ${{ matrix.node == 22 && '1' || '0' }}
         run: pnpm astro build
 
       - name: Install Chromium for code group tests

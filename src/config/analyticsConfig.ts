@@ -8,13 +8,13 @@ export const analyticsConfig: AnalyticsConfig = {
 	// Umami 统计配置
 	umamiAnalytics: {
 		// Umami Website ID
-		websiteId: "",
+		websiteId: "6819ee6e-de66-4e0c-9bcf-be7ef397979a",
 		// Umami JS地址，支持使用自建
-		scriptUrl: "https://cloud.umami.is/script.js",
+		scriptUrl: "https://umami.anfiooblog.dpdns.org/JsaU23NFsd3sad94R6Hd",
 		// Umami 会话回放脚本地址，支持使用自建
 		replaysScriptUrl: "https://cloud.umami.is/recorder.js",
 		// 是否追踪出站链接
-		trackOutboundLinks: true,
+		trackOutboundLinks: false,
 		// 是否收集浏览器性能指标
 		collectWebVitals: false,
 		// 会话回放配置

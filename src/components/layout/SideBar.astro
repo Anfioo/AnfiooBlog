@@ -2,6 +2,7 @@
 import type { MarkdownHeading } from "astro";
 import Advertisement from "@/components/widget/Advertisement.astro";
 import Announcement from "@/components/widget/Announcement.astro";
+import BrowsingData from "@/components/widget/BrowsingData.astro";
 import Calendar from "@/components/widget/Calendar.astro";
 import Categories from "@/components/widget/Categories.astro";
 import Dynamic from "@/components/widget/Dynamic.astro";
@@ -11,6 +12,8 @@ import SidebarTOC from "@/components/widget/SidebarTOC.astro";
 import SiteInfo from "@/components/widget/SiteInfo.astro";
 import SiteStats from "@/components/widget/SiteStats.astro";
 import Tags from "@/components/widget/Tags.astro";
+import TimeCard from "@/components/widget/TimeCard.astro";
+import Todo from "@/components/widget/Todo.astro";
 import { sidebarLayoutConfig } from "@/config";
 import type {
 	MobileBottomComponentConfig,
@@ -51,6 +54,9 @@ const componentMap = {
 	sidebarToc: SidebarTOC,
 	advertisement: Advertisement,
 	stats: SiteStats,
+	todo: Todo,
+	browsingData: BrowsingData,
+	timecard: TimeCard,
 	calendar: Calendar,
 	music: Music,
 	siteInfo: SiteInfo,
@@ -122,6 +128,7 @@ const getComponentProps = (
 		class: "onload-animation",
 		style: `animation-delay: ${getAnimationDelay(index)}`,
 		widgetConfig: config,
+		widgetId: `${side}-${config.type}`,
 	};
 
 	// 添加 showOnPostPage 和 hideOnNonPostPage 标记class（仅WidgetComponentConfig有这些属性）
