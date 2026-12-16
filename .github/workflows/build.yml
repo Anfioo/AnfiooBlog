@@ -74,5 +74,16 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Test code groups in the production build
+        id: code_groups
         if: matrix.node == 22
         run: pnpm test:code-groups
+
+      - name: Upload failed code group traces
+        if: failure() && steps.code_groups.conclusion == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: code-group-traces-node-${{ matrix.node }}
+          path: |
+            test-results/**/trace.zip
+            test-results/**/error-context.md
+          retention-days: 7

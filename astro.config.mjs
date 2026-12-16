@@ -142,6 +142,8 @@ export default defineConfig({
 			updateHead: true,
 			updateBodyClass: false,
 			globalInstance: true,
+			// 代码组测试需要在刷新后立即使用 Swup，不能依赖浏览器调度空闲回调。
+			loadOnIdle: process.env.FIREFLY_TEST_POSTS !== "1",
 			// 滚动相关配置优化
 			resolveUrl: (url) => url,
 			animateHistoryBrowsing: false,

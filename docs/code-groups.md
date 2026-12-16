@@ -54,10 +54,12 @@ A group containing fences such as `sh [npm]` can omit `labels=[...]`. A grouped 
 ```sh
 pnpm check
 pnpm type-check
-pnpm build
+FIREFLY_TEST_POSTS=1 pnpm astro build
 pnpm exec playwright install chromium
 pnpm test:code-groups
 ```
+
+Set `FIREFLY_TEST_POSTS=1` only for the test build. It selects the upstream examples (including `/posts/code-examples/`) and initializes Swup without waiting for browser idle time. Run `pnpm build` without that flag before deploying the blog.
 
 The browser suite serves the production build through `astro preview` on port 4336. It verifies the existing compact examples, rich text and code in one tab, fence labels and emoji, generated package-manager commands, keyboard focus, Swup navigation, sync, persistence, narrow layouts, themes, RTL, no-JavaScript output and print. Node 22's build job runs these tests in CI.
 
