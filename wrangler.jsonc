@@ -1,5 +1,5 @@
 {
-	"name": "firefly", // 匹配 CI 环境的 Worker 名称
+	"name": "anfioo-blog", // 匹配 Cloudflare 的 Worker 名称
 	"compatibility_date": "2025-12-14", // 必填的兼容性日期
 	"compatibility_flags": ["nodejs_compat"],
 	"assets": {
